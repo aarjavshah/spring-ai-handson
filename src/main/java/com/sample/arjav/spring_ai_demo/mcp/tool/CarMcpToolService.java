@@ -3,19 +3,19 @@ package com.sample.arjav.spring_ai_demo.mcp.tool;
 import com.sample.arjav.spring_ai_demo.api.dto.CarResponse;
 import com.sample.arjav.spring_ai_demo.domain.entity.Car;
 import com.sample.arjav.spring_ai_demo.domain.repository.CarRepository;
-import java.util.List;
+import lombok.RequiredArgsConstructor;
 import org.springframework.ai.tool.annotation.Tool;
 import org.springframework.ai.tool.annotation.ToolParam;
 import org.springframework.stereotype.Service;
 
+import java.util.List;
+
+@RequiredArgsConstructor
 @Service
 public class CarMcpToolService {
 
   private final CarRepository carRepository;
 
-  public CarMcpToolService(CarRepository carRepository) {
-    this.carRepository = carRepository;
-  }
 
   @Tool(description = "Find a single car listing by its unique id.")
   public CarResponse findCarById(

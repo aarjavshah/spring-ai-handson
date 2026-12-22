@@ -2,23 +2,21 @@ package com.sample.arjav.spring_ai_demo.mcp.controller;
 
 import com.sample.arjav.spring_ai_demo.api.dto.CarResponse;
 import com.sample.arjav.spring_ai_demo.mcp.tool.CarMcpToolService;
-import java.util.List;
-import java.util.Map;
+import lombok.RequiredArgsConstructor;
 import org.springframework.ai.chat.client.ChatClient;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
+import java.util.List;
+import java.util.Map;
+
 @RestController
+@RequiredArgsConstructor
 public class McpCarController {
 
   private final ChatClient chatClient;
   private final CarMcpToolService carMcpToolService;
-
-  public McpCarController(ChatClient chatClient, CarMcpToolService carMcpToolService) {
-    this.chatClient = chatClient;
-    this.carMcpToolService = carMcpToolService;
-  }
 
   @GetMapping("/mcp/tools")
   Map<String, Object> listCarTools() {
